@@ -228,30 +228,6 @@ open class Platform {
     }
 
     private fun findJvmPlatform(): Platform {
-      if (isConscryptPreferred) {
-        val conscrypt = ConscryptPlatform.buildIfSupported()
-
-        if (conscrypt != null) {
-          return conscrypt
-        }
-      }
-
-      if (isBouncyCastlePreferred) {
-        val bc = BouncyCastlePlatform.buildIfSupported()
-
-        if (bc != null) {
-          return bc
-        }
-      }
-
-      if (isOpenJSSEPreferred) {
-        val openJSSE = OpenJSSEPlatform.buildIfSupported()
-
-        if (openJSSE != null) {
-          return openJSSE
-        }
-      }
-
       // An Oracle JDK 9 like OpenJDK, or JDK 8 251+.
       val jdk9 = Jdk9Platform.buildIfSupported()
 

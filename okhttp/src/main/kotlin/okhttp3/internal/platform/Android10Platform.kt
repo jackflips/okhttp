@@ -26,8 +26,6 @@ import okhttp3.internal.SuppressSignatureCheck
 import okhttp3.internal.platform.android.Android10SocketAdapter
 import okhttp3.internal.platform.android.AndroidCertificateChainCleaner
 import okhttp3.internal.platform.android.AndroidSocketAdapter
-import okhttp3.internal.platform.android.BouncyCastleSocketAdapter
-import okhttp3.internal.platform.android.ConscryptSocketAdapter
 import okhttp3.internal.platform.android.DeferredSocketAdapter
 import okhttp3.internal.tls.CertificateChainCleaner
 
@@ -36,10 +34,7 @@ import okhttp3.internal.tls.CertificateChainCleaner
 class Android10Platform : Platform() {
   private val socketAdapters = listOfNotNull(
       Android10SocketAdapter.buildIfSupported(),
-      DeferredSocketAdapter(AndroidSocketAdapter.playProviderFactory),
-      // Delay and Defer any initialisation of Conscrypt and BouncyCastle
-      DeferredSocketAdapter(ConscryptSocketAdapter.factory),
-      DeferredSocketAdapter(BouncyCastleSocketAdapter.factory)
+      DeferredSocketAdapter(AndroidSocketAdapter.playProviderFactory)
   ).filter { it.isSupported() }
 
   override fun trustManager(sslSocketFactory: SSLSocketFactory): X509TrustManager? =

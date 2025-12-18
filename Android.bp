@@ -1,0 +1,15 @@
+java_import {
+    name: "okhttp4",
+    jars: ["okhttp-4.12.0.jar"],
+
+    sdk_version: "current",
+    min_sdk_version: "21",
+
+    libs: [
+        "okio-lib",
+    ],
+
+    static_libs: [
+        "kotlin-stdlib",
+    ],
+}
